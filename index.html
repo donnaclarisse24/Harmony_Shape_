@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Harmony Shape</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      /* Colores aproximados del diseño */
+      --bg: #f4f0e5;
+      --bg-contrast: #eee6d2;
+      --text: #3b473a;
+      --muted: #6e7a6f;
+      --brand: #6a815f;         /* verde suave */
+      --brand-dark: #556b4f;
+      --chip: #a2b08f;
+      --card: #eadfc7;          /* cajas de testimonios */
+      --white: #ffffff;
+      --radius: 18px;
+      --radius-lg: 22px;
+      --maxw: 1100px;
+      --shadow-soft: 0 8px 24px rgba(0,0,0,.08);
+      --shadow-img: 0 12px 30px rgba(0,0,0,.12);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Hanken Grotesk', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block;border-radius:14px}
+    .container{
+      width:100%;
+      max-width: var(--maxw);
+      margin-inline:auto;
+      padding-inline: 24px;
+    }
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(8px);
+      background: rgba(244,240,229,.7);
+      border-bottom: 1px solid rgba(0,0,0,.04);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      height:64px;
+    }
+    .brand{
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-weight:700;
+      letter-spacing:.3px;
+      color: var(--brand-dark);
+      font-size: 22px;
+    }
+    .menu{
+      display:flex; gap:26px; align-items:center;
+      font-size: 14px; color: var(--muted);
+    }
+    .menu a:hover{color: var(--brand-dark)}
+    .cta{
+      padding:10px 16px; border-radius: 999px;
+      background: var(--brand);
+      color: #fff; font-weight:600; font-size:14px;
+      box-shadow: 0 4px 14px rgba(91,119,82,.28);
+    }
+    .cta:hover{background: var(--brand-dark)}
+    /* Hero */
+    .hero{
+      position:relative;
+      height: 340px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      overflow:hidden;
+      background: #dfe7d8;
+    }
+    .hero img{
+      width:100%; height:100%; object-fit: cover; border-radius:0;
+      filter: contrast(1.02) saturate(1.02);
+    }
+    /* Intro sección */
+    section{padding-block: 56px}
+    .intro{
+      display:grid; grid-template-columns: 1fr 1fr; gap: 36px;
+      align-items:start;
+    }
+    .kicker{ letter-spacing:.14em; text-transform:uppercase; color: var(--chip); font-weight:700; font-size:12px}
+    .h1{
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 32px; 
+      color: var(--brand-dark); 
+      margin: 4px 0 8px;
+    }
+    .lead{ color:#596757; font-size:14px }
+    .btn-ghost{
+      margin-top: 14px;
+      display:inline-block;
+      padding:10px 16px; border-radius: 999px;
+      background: var(--chip); color:#fff; font-weight:600; font-size:13px;
+    }
+    .photo-elev{ border-radius: var(--radius-lg); box-shadow: var(--shadow-img); overflow:hidden }
+    /* Quiénes somos (recorrido) */
+    .about{
+      display:grid; grid-template-columns: 1.05fr .95fr; gap: 40px;
+      align-items:center;
+      background: #f0ead8;
+      border-radius: 26px;
+      padding: 28px;
+    }
+    .about h3{
+      margin:0;
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 24px; 
+      color: var(--brand-dark);
+    }
+    .about .sub{ margin-top:6px; color: var(--muted); letter-spacing:.14em; text-transform:uppercase; font-weight:700; font-size:12px}
+    .about p{ margin-top: 14px }
+    /* Tratamientos */
+    .center{ text-align:center }
+    .section-title{
+      font-family: 'Hanken Grotesk', sans-serif; 
+      font-weight: 700;
+      font-size: 24px; 
+      color: var(--brand-dark); 
+      margin-bottom:4px;
+    }
+    .section-sub{
+      color: var(--muted); text-transform: uppercase; letter-spacing:.14em; font-weight:700; font-size:12px; margin-bottom: 22px;
+    }
+    .grid-3{
+      display:grid; grid-template-columns: repeat(3, 1fr); gap: 26px;
+      margin-top: 16px;
+    }
+    .card-photo{
+      background: var(--white);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: var(--shadow-soft);
+    }
+    .caption{
+      margin-top:8px; text-align:center; color: var(--muted); font-size:12px
+    }
+    /* Segunda fila de 3 */
+    .grid-3.mt{ margin-top: 28px }
+    /* Testimonios */
+    .testimonios-wrap{
+      background: var(--bg-contrast);
+      padding: 46px 0;
+      border-radius: 26px;
+    }
+    .carousel{
+      display:grid; grid-template-columns: 1fr 1fr; gap: 24px;
+      margin-top: 12px;
+    }
+    .t-card{
+      background: var(--card);
+      border-radius: 22px;
+      padding: 22px;
+      display:grid; grid-template-columns: 56px 1fr; gap: 14px; align-items:start;
+      box-shadow: var(--shadow-soft);
+    }
+    .avatar{
+      width:56px; height:56px; border-radius: 50%;
+      background: #cfa98d; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700
+    }
+    .t-name{ font-weight:600; color:#4b5249; margin-bottom:6px }
+    .t-text{ font-size: 13px; color:#5f645b }
+    /* Footer */
+    footer{
+      margin-top: 40px;
+      background: #efe9d6;
+      border-top: 1px solid rgba(0,0,0,.05);
+      padding-block: 32px 50px;
+    }
+    .footer-grid{
+      display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 30px;
+    }
+    .f-title{ font-weight:700; color: var(--brand-dark); margin-bottom: 8px }
+    .muted{ color: var(--muted); font-size: 14px }
+    .list{ margin:0; padding:0; list-style:none }
+    .list li{ margin:6px 0 }
+    .mono{ font-variant-numeric: tabular-nums }
+    /* Utilidades */
+    .sp-24{ height:24px }
+    .sp-32{ height:32px }
+    /* Responsive suave (tableta y menor) */
+    @media (max-width: 1024px){
+      :root{ --maxw: 920px }
+    }
+    @media (max-width: 900px){
+      .intro, .about{ grid-template-columns: 1fr; }
+      .grid-3{ grid-template-columns: 1fr 1fr }
+      .carousel{ grid-template-columns: 1fr }
+    }
+    @media (max-width: 620px){
+      .menu{ display:none }
+      .grid-3{ grid-template-columns: 1fr }
+      .footer-grid{ grid-template-columns: 1fr }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">Harmony Shape</div>
+      <nav class="menu">
+        <a href="#quienes">Quiénes somos</a>
+        <a href="#tratamientos">Tratamientos</a>
+        <a href="#contacto">Contacto</a>
+        <a class="cta" href="#reserva">Reserva cita</a>
+      </nav>
+    </div>
+  </header>
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1506634064465-7dab4de896ed?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Fondo natural de hojas">
+  </div>
+  <main>
+    <section class="container">
+      <div class="intro">
+        <div class="photo-elev">
+          <img src="https://images.unsplash.com/photo-1643684391140-c5056cfd3436?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjd8fHNwYXxlbnwwfHwwfHx8Mg%3D%3D" alt="Cuidado facial relajante">
+        </div>
+        <div>
+          <div class="kicker">Tu refugio de</div>
+          <h1 class="h1">BIENESTAR INMEDIATO</h1>
+          <p class="lead">
+            Relájate y permite que cuidemos de ti. Combinamos técnicas
+            especializadas con un ambiente íntimo para renovar cuerpo y mente.
+            Resultados visibles desde la primera sesión.
+          </p>
+          <p class="lead">
+            Tratamientos faciales y corporales con productos de alta calidad,
+            manos expertas y protocolos pensados para tu bienestar global.
+          </p>
+          <a class="btn-ghost" href="#reserva">Reserva cita</a>
+        </div>
+      </div>
+    </section>
+    <section id="quienes" class="container">
+      <div class="about">
+        <div>
+          <div class="kicker sub">Recorrido</div>
+          <h3>QUIÉNES SOMOS</h3>
+          <p>
+            Somos un equipo apasionado por el bienestar. Nuestra experiencia en
+            estética integral y terapias manuales nos permite ofrecer
+            tratamientos personalizados, seguros y efectivos.
+          </p>
+          <p>
+            Creemos en la belleza que nace del equilibrio: rituales sensoriales,
+            técnicas actuales y un espacio cálido para desconectar.
+          </p>
+        </div>
+        <div class="photo-elev">
+          <img src="https://images.unsplash.com/photo-1706795033728-9232ef548a16?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Njl8fHNwYXxlbnwwfHwwfHx8Mg%3D%3D" alt="Masaje relajante en cabina">
+        </div>
+      </div>
+    </section>
+    <section id="tratamientos" class="container">
+      <div class="center">
+        <h3 class="section-title">Nuestros</h3>
+        <div class="section-sub">Tratamientos</div>
+      </div>
+      <div class="grid-3">
+        <div class="card-photo">
+          <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bWFzY2FyaWxsYSUyMGZhY2lhbHxlbnwwfHwwfHx8Mg%3D%3D" alt="Tratamiento facial con mascarilla">
+          <div class="caption">Facial</div>
+        </div>
+        <div class="card-photo">
+          <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Aplicación de sérum">
+          <div class="caption">Corporal</div>
+        </div>
+        <div class="card-photo">
+          <img src="https://images.unsplash.com/photo-1598300195951-8667fec6f769?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fGRlcGlsYWNpb24lMjBsYXNlcnxlbnwwfHwwfHx8Mg%3D%3D" alt="Depilación con dispositivo">
+          <div class="caption">Depilación</div>
+        </div>
+      </div>
+      <div class="grid-3 mt">
+        <div class="card-photo">
+          <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Masaje de manos">
+          <div class="caption">Masajes</div>
+        </div>
+        <div class="card-photo">
+          <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dSVDMyVCMWFzfGVufDB8fDB8fHwy" alt="Manicura y cuidado de uñas">
+          <div class="caption">Uñas</div>
+        </div>
+        <div class="card-photo">
+          <img src="https://images.unsplash.com/photo-1683408640631-2c99fff964d7?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Ambiente spa con velas">
+          <div class="caption">Packs y ofertas</div>
+        </div>
+      </div>
+    </section>
+    <section class="container testimonios-wrap" aria-labelledby="tit-test">
+      <div class="center">
+        <h3 id="tit-test" class="section-title">Nuestros</h3>
+        <div class="section-sub">Clientes opinan</div>
+      </div>
+      <div class="container" style="max-width:980px">
+        <div class="carousel">
+          <article class="t-card">
+            <div class="avatar">MG</div>
+            <div>
+              <div class="t-name">Mónica García</div>
+              <div class="t-text">
+                Una experiencia excelente: cabina cómoda, trato amable y
+                resultados visibles desde el primer día. Repetiré sin duda.
+              </div>
+            </div>
+          </article>
+          <article class="t-card">
+            <div class="avatar">YR</div>
+            <div>
+              <div class="t-name">Yolanda Ramos</div>
+              <div class="t-text">
+                Noté la piel más luminosa y descansada. Me encantó el ambiente y
+                los detalles. Muy recomendable para desconectar.
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="contacto">
+    <div class="container footer-grid">
+      <div>
+        <div class="f-title">Contacto</div>
+        <ul class="list muted">
+          <li>Teléfono: <a href="tel:+34900900900">+34 900 900 900</a></li>
+          <li>Instagram: <a href="#">@harmonyshape</a></li>
+          <li>Email: <a href="mailto:harmonyshape@gmail.com">harmonyshape@gmail.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="f-title">Horario</div>
+        <ul class="list muted mono">
+          <li>Lunes: 9:30–13:30, 15:00–19:00</li>
+          <li>Martes: 9:30–13:30, 15:00–19:00</li>
+          <li>Miércoles: 9:30–13:30, 15:00–19:00</li>
+          <li>Jueves: 9:30–13:30, 15:00–19:00</li>
+          <li>Viernes: 9:30–13:30, 15:00–19:00</li>
+          <li>Sábado: 10:00–14:00</li>
+          <li>Domingo: Cerrado</li>
+        </ul>
+      </div>
+      <div>
+        <div class="f-title">Ubicación</div>
+        <div class="muted">Capelo - Josefina Barba 59 y, Los Olivos, 171101 Quito, Ecuador</div>
+        <div class="sp-24"></div>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS11foDSE2DGHaLe7KFEn_HPMaZVlUtb3KwHA&s" alt="Mapa de ubicación" style="width:100%; border-radius:12px; box-shadow: var(--shadow-soft)">
+      </div>
+    </div>
+    <div id="reserva" class="container" style="margin-top:28px">
+      <a class="cta" href="https://calendly.com/" target="_blank" rel="noopener">Reservar cita</a>
+    </div>
+  </footer>
+</body>
+</html>
